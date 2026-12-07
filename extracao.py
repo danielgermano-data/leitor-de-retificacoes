@@ -16,7 +16,7 @@ PREGAO = re.compile(r"\bpregao eletronico" + NUMERO)
 PROCESSO = re.compile(r"\bprocesso(?: licitatorio| administrativo| adm(?: 1doc)?)?" + NUMERO)
 CNPJ = re.compile(r"\bcnpj(?:\s+sob\s+o)?\s*[:nº°. ]*\s*(\d{2}\.\d{3}\.\d{3}/\d{4}\s*-\s*\d{2})")
 MUNICIPIO = re.compile(r"(?:prefeitura (?:municipal |do municipio )de|municipio de)\s+([a-z]+(?: (?:d[ao]s? |de )?[a-z]+){0,5}?)(?=\s*[,/.\n(]|$)")
-ALVO = re.compile(r"^(?:(?:data (?:e hora )?)?(?:limite|fim|termino|encerramento|prazo final)\s+(?:(?:do|de|para o|para)\s+)?(?:recebimento|acolhimento|envio|entrega|apresentacao)\s+(?:das?|de)\s+propostas?\b|recebimento das? propostas?(?: eletronicas?)?\s*(?:sera\s+)?(?:ate\b|:\s*ate\b))")
+ALVO = re.compile(r"^(?:(?:data (?:e hora )?)?(?:limite|fim|termino|encerramento|prazo(?: final)?)\s+(?:(?:do|de|para o|para)\s+)?(?:recebimento|acolhimento|envio|entrega|apresentacao)\s+(?:das?|de)\s+propostas?\b|recebimento das? propostas?(?: eletronicas?)?\s*(?:sera\s+)?(?:ate\b|:\s*ate\b))")
 DATA = re.compile(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b|\b(\d{1,2}) de ([a-z]+) de (\d{4})\b")
 HORA = re.compile(r"(?<![\d/:])(\d{1,2})\s*(?::\s*(\d{2})(?::00)?|h\s*:?\s*(\d{2})?(?:\s*min)?)(?![\da-z:])")
 OUTRO_EVENTO = re.compile(r"\b(?:abertura|disputa|lances|sessao|inicio|onde se le|leia[\s-]se)\b")
@@ -47,6 +47,50 @@ def extrair_instante(texto):
     return dia.isoformat(), hora.strftime("%H:%M")
 
 
+VINCULO = re.compile(
+    r"(?:cadastrar|encaminhar|enviar|apresentar)[^.;]{0,60}\bpropostas?\b"
+    r"[^.;]{0,160}\bate (?:a )?data e (?:o )?horario (?:marcados?|estabelecidos?|fixados?|previstos?) "
+    r"para (?:a )?abertura da sessao"
+)
+
+
+def prazo_na_sessao(paginas, doc):
+    """Exige tanto o calendário de abertura quanto a cláusula de encerramento."""
+    horarios = []
+    regra = None
+    for n, pagina in enumerate(paginas, 1):
+        linhas = [l.strip() for l in pagina.splitlines() if l.strip()]
+        for i, linha in enumerate(linhas):
+            if regra is None and re.search(r"\b(cadastrar|encaminhar|enviar|apresentar)\b", simples(linha)):
+                clausula = " ".join(linhas[i:i + 3])
+                if VINCULO.search(simples(clausula)):
+                    regra = {"pagina": n, "trecho": clausula}
+            if n > 2:
+                continue
+            rotulo = simples(linha)
+            calendario = re.match(r"^(?:data (?:da|de) (?:abertura|sessao)|abertura da sessao)", rotulo)
+            data_com_contexto = (rotulo.startswith("data:") and
+                                 "abertura da sessao" in simples(" ".join(linhas[max(0, i-4):i])))
+            if not calendario and not data_com_contexto:
+                continue
+            trecho = linha
+            for extra in linhas[i+1:i+4]:
+                if extrair_instante(simples(trecho)):
+                    break
+                if not re.match(r"^(?:dia\b|\d|data:|horario\b|as\b)", simples(extra)):
+                    break
+                trecho += " " + extra
+            instante = extrair_instante(simples(trecho))
+            if instante:
+                horarios.append((instante, n, trecho))
+    if regra and len({h[0] for h in horarios}) == 1:
+        (dia, hora), n, trecho = horarios[0]
+        doc.prazos.append({"data": dia, "hora": hora, "arquivo": doc.arquivo,
+                           "pagina": n, "trecho": trecho, "vinculo_com_sessao": regra})
+        if FUSO.search(simples(trecho)):
+            doc.fuso = {"pagina": n, "trecho": trecho}
+
+
 @dataclass
 class Documento:
     arquivo: str
@@ -71,6 +115,9 @@ def interpretar(paginas, arquivo):
     doc = Documento(arquivo, numero(PREGAO, cabecalho), numero(PROCESSO, cabecalho),
                     re.sub(r"\D", "", cnpj[1]) if cnpj else None,
                     municipio[1] if municipio else None, retificado)
+    if len({(m[1], m[2]) for m in PREGAO.finditer(simples(paginas[0]) if paginas else "")}) > 1:
+        doc.erro = "A primeira página identifica mais de um pregão"
+        return doc
     if not doc.pregao or not abertura:
         doc.erro = "Texto ou identificação do pregão indisponível"
         return doc
@@ -89,7 +136,7 @@ def interpretar(paginas, arquivo):
                 bruto = bruto[marcador.end():]
             if not antigo and not doc.fuso and FUSO.search(bruto) and GERAL.search(bruto):
                 doc.fuso = {"pagina": pagina, "trecho": linha}
-            conteudo = bruto.lstrip("•*- ")
+            conteudo = bruto.lstrip("•\uf0b7*- ")
             alvo = ALVO.match(conteudo)
             if not alvo:
                 continue
@@ -116,4 +163,6 @@ def interpretar(paginas, arquivo):
                     doc.fuso = {"pagina": pagina, "trecho": trecho}
             elif DATA.search(janela) or HORA.search(janela):
                 doc.erro = "Prazo incompleto, inválido ou ambíguo"
+    if not doc.prazos and not doc.erro and not retificado and not antigo:
+        prazo_na_sessao(paginas, doc)
     return doc

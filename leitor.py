@@ -6,7 +6,7 @@ from pathlib import Path
 from pypdf import PdfReader
 from pypdf.errors import PyPdfError
 
-from extracao import interpretar
+from extracao import PREGAO, interpretar, simples
 
 BASE = Path(__file__).resolve().parent / "dados"
 
@@ -61,6 +61,12 @@ def consultar(arquivos):
                 if leitor.is_encrypted:
                     return revisao(f"{caminho.name}: PDF protegido")
                 paginas = [p.extract_text() or "" for p in leitor.pages]
+                # Alguns PDFs posicionam cada sílaba ou algarismo separadamente.
+                if not PREGAO.search(simples(" ".join(paginas[:2]))):
+                    for indice in range(min(2, len(paginas))):
+                        layout = leitor.pages[indice].extract_text(extraction_mode="layout")
+                        if layout and layout.strip():
+                            paginas[indice] = layout
         except (OSError, PyPdfError, ValueError) as erro:
             return revisao(f"{caminho.name}: leitura indisponível ({type(erro).__name__})")
         documentos.append(interpretar(paginas, caminho.name))
