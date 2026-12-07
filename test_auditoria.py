@@ -3,6 +3,12 @@ from extracao import interpretar
 from leitor import resolver
 
 class Auditoria(unittest.TestCase):
+    def test_janela_com_data_final_quebrada(self):
+        texto = ("PREGÃO ELETRÔNICO Nº 9/2025\nRecebimento das propostas: 26 de setembro de 2025 "
+                 "a partir das 10h até dia 09\nde outubro de 2025 às 10h")
+        r = resolver([interpretar([texto], "edital.pdf")])
+        self.assertEqual((r["data"], r["hora"]), ("2025-10-09", "10:00"))
+
     def test_do_prazo_a_sessao_com_evidencia(self):
         capa = "PREGÃO ELETRÔNICO Nº 6/2025\nAbertura da sessão\nData: 10/08/2025\nHorário de Brasília: 09h00"
         regra = "O licitante deve cadastrar proposta até a data e horário marcados para abertura da sessão."

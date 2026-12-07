@@ -21,13 +21,13 @@ ALVO = re.compile(
     r"(?:(?:do|de|para o|para)\s+)?(?:recebimento|acolhimento|envio|entrega|apresentacao)\s+"
     r"(?:das?|de)\s+propostas?\b|data e hora final das? propostas?\b|"
     r"(?:recebimento|apresentacao) (?:das?|de) propostas?(?: eletronicas?)?\s*:?\s*"
-    r"(?:(?:sera\s+)?ate\b|a partir\b[^;\n]{1,100}?\bate\b))"
+    r"(?:(?:sera\s+)?ate\b|(?:\d{1,2}[^;\n:]{1,45}?\s+)?a partir\b[^;\n]{1,100}?\bate\b))"
 )
 DATA = re.compile(r"\b(\d{1,2})\s*/\s*(\d{1,2})\s*/\s*(\d{4})\b|\b(\d{1,2}) de ([a-z]+) de (\d{4})\b")
 HORA = re.compile(r"(?<![\d/:])(\d{1,2})\s*(?::\s*(\d{2})(?::00)?h?|h\s*:?\s*(\d{2})?(?:\s*m(?:in)?)?)(?![\da-z:])")
 OUTRO_EVENTO = re.compile(r"\b(?:abertura|disputa|lances|sessao|inicio|onde se le|leia[\s-]se)\b")
 MARCADOR = re.compile(r"^(onde se le|leia[\s-]se)\s*:?\s*")
-CONTINUACAO = re.compile(r"^(?:\d|ate\b|as\b|do dia\b|dia\b|horas?\b|brasilia\b|\(horario|\()")
+CONTINUACAO = re.compile(r"^(?:\d|de (?:janeiro|fevereiro|marco|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\b|ate\b|as\b|do dia\b|dia\b|horas?\b|brasilia\b|\(horario|\()")
 FUSO = re.compile(r"horario (?:oficial )?de brasilia")
 GERAL = re.compile(r"referencia de tempo|observar[a-z]*.{0,35}horario|todas as referencias")
 
