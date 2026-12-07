@@ -1,0 +1,18 @@
+{
+  "cajati": {
+    "url": "https://www.cajati.sp.gov.br/public/admin/globalarq/licitacao/arquivo/adbbfb796f940324498dbd6a4cf9f645.pdf",
+    "sha256": "e29bb510bf58687d2b0992fb7b04887b4cd9330817d54c970df3400b8239013a"
+  },
+  "aruja": {
+    "url": "https://www.prefeituradearuja.sp.gov.br/atos/EditaisLicitacao/PE/PE_00005_2025_SUSPENSA%20LICITA%C3%87%C3%83O.pdf",
+    "sha256": null
+  },
+  "morro": {
+    "url": "https://morrodagarca.mg.gov.br/files/PL-005--Pregao-Pregao-002--Edital.pdf",
+    "sha256": "e2db60c30e79d3e42c601136e5f47e4faeffccfbe5b571657c204a830af05d31"
+  },
+  "americana": {
+    "url": "https://www.americana.sp.gov.br/upload/suprimentos/pregao_eletronico_97_2025_ca5f4.pdf",
+    "sha256": "a7ed11be938613fcdf69a9b7364d17521b86573514509dc92b08ef77239a4166"
+  }
+}

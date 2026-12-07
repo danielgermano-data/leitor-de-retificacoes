@@ -16,9 +16,9 @@ PREGAO = re.compile(r"\bpregao eletronico" + NUMERO)
 PROCESSO = re.compile(r"\bprocesso(?: licitatorio| administrativo| adm(?: 1doc)?)?" + NUMERO)
 CNPJ = re.compile(r"\bcnpj(?:\s+sob\s+o)?\s*[:nº°. ]*\s*(\d{2}\.\d{3}\.\d{3}/\d{4}\s*-\s*\d{2})")
 MUNICIPIO = re.compile(r"(?:prefeitura (?:municipal |do municipio )de|municipio de)\s+([a-z]+(?: (?:d[ao]s? |de )?[a-z]+){0,5}?)(?=\s*[,/.\n(]|$)")
-ALVO = re.compile(r"^(?:(?:data (?:e hora )?)?(?:limite|fim|termino|encerramento|prazo(?: final)?)\s+(?:(?:do|de|para o|para)\s+)?(?:recebimento|acolhimento|envio|entrega|apresentacao)\s+(?:das?|de)\s+propostas?\b|recebimento das? propostas?(?: eletronicas?)?\s*(?:sera\s+)?(?:ate\b|:\s*ate\b))")
+ALVO = re.compile(r"^(?:(?:data (?:e hora )?)?(?:limite|fim|termino|encerramento|prazo(?: final)?)\s+(?:(?:do|de|para o|para)\s+)?(?:recebimento|acolhimento|envio|entrega|apresentacao)\s+(?:das?|de)\s+propostas?\b|data e hora final das? propostas?\b|recebimento das? propostas?(?: eletronicas?)?\s*(?:sera\s+)?(?:ate\b|:\s*ate\b))")
 DATA = re.compile(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b|\b(\d{1,2}) de ([a-z]+) de (\d{4})\b")
-HORA = re.compile(r"(?<![\d/:])(\d{1,2})\s*(?::\s*(\d{2})(?::00)?|h\s*:?\s*(\d{2})?(?:\s*min)?)(?![\da-z:])")
+HORA = re.compile(r"(?<![\d/:])(\d{1,2})\s*(?::\s*(\d{2})(?::00)?|h\s*:?\s*(\d{2})?(?:\s*m(?:in)?)?)(?![\da-z:])")
 OUTRO_EVENTO = re.compile(r"\b(?:abertura|disputa|lances|sessao|inicio|onde se le|leia[\s-]se)\b")
 MARCADOR = re.compile(r"^(onde se le|leia[\s-]se)\s*:?\s*")
 CONTINUACAO = re.compile(r"^(?:\d|ate\b|as\b|do dia\b|dia\b|horas?\b|brasilia\b|\(horario|\()")
@@ -148,13 +148,19 @@ def interpretar(paginas, arquivo):
                 doc.fuso = {"pagina": pagina, "trecho": linha}
             conteudo = bruto.lstrip("•\uf0b7*- ")
             alvo = ALVO.match(conteudo)
+            trecho = linha
+            proxima = indice + 1
+            if not alvo and proxima < len(linhas) and re.match(r"^propostas?\b", simples(linhas[proxima])):
+                conteudo += " " + simples(linhas[proxima])
+                alvo = ALVO.match(conteudo)
+                trecho += " " + linhas[proxima]
+                proxima += 1
             if not alvo:
                 continue
-            trecho = linha
             valor = conteudo[alvo.end():]
             # Um único rótulo pode atribuir o mesmo instante aos dois eventos.
             valor = re.sub(r"^\s+e (?:inicio|abertura) da sessao(?: publica)?\s*:", "", valor)
-            for extra in linhas[indice + 1:indice + 4]:
+            for extra in linhas[proxima:proxima + 3]:
                 parte = simples(extra)
                 if not CONTINUACAO.match(parte) or OUTRO_EVENTO.search(parte) or ALVO.match(parte):
                     break
