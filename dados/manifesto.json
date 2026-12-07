@@ -1,0 +1,17 @@
+{
+  "portal": "https://transparencia.poxoreu.mt.gov.br/Licitacao-e-contratos/Pregao-eletronico/n27321/",
+  "documentos": [
+    {
+      "arquivo": "edital-original.pdf",
+      "url": "https://transparencia.poxoreu.mt.gov.br/fotos_downloads/2025/08/EDITAL-PE-N%C2%B031-2025-CONTRATACAO-DE-EMPRESA-PARA-ELABORACAO-DE-PROJETO.pdf",
+      "paginas": 75,
+      "sha256": "dde75b944be4473723224fb34e8aa13521a1ec01cf5c37b718733b03d9916349"
+    },
+    {
+      "arquivo": "edital-retificado.pdf",
+      "url": "https://transparencia.poxoreu.mt.gov.br/fotos_downloads/2025/08/EDITAL-RETIFICADO-PE-N%C2%B031-2025-CONTRATACAO-DE-EMPRESA-PARA-ELABORACAO-DE-PROJETO.pdf",
+      "paginas": 79,
+      "sha256": "a24353973b71ca4915b21c2ddf9530a481ace30f4fe2dd2ce1a22502f16c84b7"
+    }
+  ]
+}
