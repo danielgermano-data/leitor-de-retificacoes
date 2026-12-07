@@ -1,0 +1,581 @@
+[
+  {
+    "grupo": "A",
+    "nome": "aguiabranca",
+    "classes": [
+      "revisao_desnecessaria",
+      "revisao_desnecessaria",
+      "prazo_correto"
+    ],
+    "original": {
+      "estado": "revisar",
+      "motivo": "aguiabranca.pdf: Texto ou identificação do pregão indisponível"
+    },
+    "primeira": {
+      "estado": "revisar",
+      "motivo": "aguiabranca.pdf: Texto ou identificação do pregão indisponível"
+    },
+    "final": {
+      "estado": "encontrado",
+      "pregao": "13/2025",
+      "processo": null,
+      "data": "2025-09-23",
+      "hora": "07:59",
+      "arquivo": "aguiabranca.pdf",
+      "pagina": 1,
+      "trecho": "Prazo para envio da proposta via sistema: Até às 07:59 do dia 23/09/2025.",
+      "referencia_horaria": {
+        "pagina": 2,
+        "trecho": "Referência de tempo: Todas as referências de tempo serão regidas pelo horário oficial de Brasília/DF."
+      }
+    }
+  },
+  {
+    "grupo": "A",
+    "nome": "bomsucesso",
+    "classes": [
+      "revisao_desnecessaria",
+      "revisao_desnecessaria",
+      "prazo_correto"
+    ],
+    "original": {
+      "estado": "revisar",
+      "motivo": "Prazo ausente ou conflitante na versão aplicável"
+    },
+    "primeira": {
+      "estado": "revisar",
+      "motivo": "Prazo ausente ou conflitante na versão aplicável"
+    },
+    "final": {
+      "estado": "encontrado",
+      "pregao": "33/2025",
+      "processo": "60/2025",
+      "data": "2025-07-07",
+      "hora": "09:00",
+      "arquivo": "bomsucesso.pdf",
+      "pagina": 1,
+      "trecho": "DATA: 07/07/2025 HORÁRIO DE BRASÍLIA: 09h00",
+      "vinculo_com_sessao": {
+        "pagina": 2,
+        "trecho": "3.1 A licitante deverá cadastrar proposta, exclusivamente por meio do sistema eletrônico, até a data e horário marcados para abertura da sessão, quando então encerrar -se-á automaticamente a fase de recebimento de propostas."
+      },
+      "referencia_horaria": {
+        "pagina": 1,
+        "trecho": "DATA: 07/07/2025 HORÁRIO DE BRASÍLIA: 09h00"
+      }
+    }
+  },
+  {
+    "grupo": "A",
+    "nome": "coromandel",
+    "classes": [
+      "revisao_desnecessaria",
+      "revisao_desnecessaria",
+      "prazo_correto"
+    ],
+    "original": {
+      "estado": "revisar",
+      "motivo": "coromandel.pdf: Texto ou identificação do pregão indisponível"
+    },
+    "primeira": {
+      "estado": "revisar",
+      "motivo": "coromandel.pdf: Texto ou identificação do pregão indisponível"
+    },
+    "final": {
+      "estado": "encontrado",
+      "pregao": "48/2025",
+      "processo": "102/2025",
+      "data": "2025-10-13",
+      "hora": "07:59",
+      "arquivo": "coromandel.pdf",
+      "pagina": 1,
+      "trecho": "          LIMITE PARA ACOLHIMENTO DAS PROPOSTAS: Dia 13/10/2025 às 07:59 (Sete horas e cinquenta e nove minutos).",
+      "referencia_horaria": null
+    }
+  },
+  {
+    "grupo": "A",
+    "nome": "sorriso",
+    "classes": [
+      "revisao_correta",
+      "revisao_correta",
+      "revisao_correta"
+    ],
+    "original": {
+      "estado": "revisar",
+      "motivo": "Prazo ausente ou conflitante na versão aplicável"
+    },
+    "primeira": {
+      "estado": "revisar",
+      "motivo": "Prazo ausente ou conflitante na versão aplicável"
+    },
+    "final": {
+      "estado": "revisar",
+      "motivo": "sorriso.pdf: A primeira página identifica mais de um pregão"
+    }
+  },
+  {
+    "grupo": "B",
+    "nome": "ibia",
+    "classes": [
+      "prazo_correto",
+      "prazo_correto",
+      "prazo_correto"
+    ],
+    "original": {
+      "estado": "encontrado",
+      "pregao": "7/2025",
+      "processo": "21/2025",
+      "data": "2025-04-16",
+      "hora": "09:00",
+      "arquivo": "ibia.pdf",
+      "pagina": 1,
+      "trecho": "• LIMITE ACOLHIMENTO DAS PROPOSTAS COMERCIAIS: Dia 16/04/2025 às 09h00min (nove horas).",
+      "referencia_horaria": null
+    },
+    "primeira": {
+      "estado": "encontrado",
+      "pregao": "7/2025",
+      "processo": "21/2025",
+      "data": "2025-04-16",
+      "hora": "09:00",
+      "arquivo": "ibia.pdf",
+      "pagina": 1,
+      "trecho": "• LIMITE ACOLHIMENTO DAS PROPOSTAS COMERCIAIS: Dia 16/04/2025 às 09h00min (nove horas).",
+      "referencia_horaria": null
+    },
+    "final": {
+      "estado": "encontrado",
+      "pregao": "7/2025",
+      "processo": "21/2025",
+      "data": "2025-04-16",
+      "hora": "09:00",
+      "arquivo": "ibia.pdf",
+      "pagina": 1,
+      "trecho": "• LIMITE ACOLHIMENTO DAS PROPOSTAS COMERCIAIS: Dia 16/04/2025 às 09h00min (nove horas).",
+      "referencia_horaria": null
+    }
+  },
+  {
+    "grupo": "B",
+    "nome": "itapeva",
+    "classes": [
+      "revisao_desnecessaria",
+      "revisao_desnecessaria",
+      "prazo_correto"
+    ],
+    "original": {
+      "estado": "revisar",
+      "motivo": "Prazo ausente ou conflitante na versão aplicável"
+    },
+    "primeira": {
+      "estado": "revisar",
+      "motivo": "Prazo ausente ou conflitante na versão aplicável"
+    },
+    "final": {
+      "estado": "encontrado",
+      "pregao": "13/2026",
+      "processo": "20220/2025",
+      "data": "2026-05-05",
+      "hora": "09:00",
+      "arquivo": "itapeva.pdf",
+      "pagina": 1,
+      "trecho": "Encerramento de recebimento das propostas e Início da Sessão Pública: Às 09h00min do dia 05/05/2026",
+      "referencia_horaria": {
+        "pagina": 2,
+        "trecho": "pública observarão obrigatoriamente o horário de Brasília/DF e, dessa forma, serão registradas no"
+      }
+    }
+  },
+  {
+    "grupo": "B",
+    "nome": "pinheiros",
+    "classes": [
+      "prazo_correto",
+      "prazo_correto",
+      "prazo_correto"
+    ],
+    "original": {
+      "estado": "encontrado",
+      "pregao": "50/2025",
+      "processo": null,
+      "data": "2025-10-10",
+      "hora": "13:30",
+      "arquivo": "pinheiros.pdf",
+      "pagina": 1,
+      "trecho": "RECEBIMENTO DAS PROPOSTAS ATÉ: 13:30 horas do dia 10/10/2025.",
+      "referencia_horaria": {
+        "pagina": 35,
+        "trecho": "pública observarão  o horário de Brasília – DF."
+      }
+    },
+    "primeira": {
+      "estado": "encontrado",
+      "pregao": "50/2025",
+      "processo": null,
+      "data": "2025-10-10",
+      "hora": "13:30",
+      "arquivo": "pinheiros.pdf",
+      "pagina": 1,
+      "trecho": "RECEBIMENTO DAS PROPOSTAS ATÉ: 13:30 horas do dia 10/10/2025.",
+      "referencia_horaria": {
+        "pagina": 35,
+        "trecho": "pública observarão  o horário de Brasília – DF."
+      }
+    },
+    "final": {
+      "estado": "encontrado",
+      "pregao": "50/2025",
+      "processo": null,
+      "data": "2025-10-10",
+      "hora": "13:30",
+      "arquivo": "pinheiros.pdf",
+      "pagina": 1,
+      "trecho": "RECEBIMENTO DAS PROPOSTAS ATÉ: 13:30 horas do dia 10/10/2025.",
+      "referencia_horaria": {
+        "pagina": 35,
+        "trecho": "pública observarão  o horário de Brasília – DF."
+      }
+    }
+  },
+  {
+    "grupo": "B",
+    "nome": "porecatu",
+    "classes": [
+      "revisao_correta",
+      "revisao_correta",
+      "revisao_correta"
+    ],
+    "original": {
+      "estado": "revisar",
+      "motivo": "Prazo ausente ou conflitante na versão aplicável"
+    },
+    "primeira": {
+      "estado": "revisar",
+      "motivo": "Prazo ausente ou conflitante na versão aplicável"
+    },
+    "final": {
+      "estado": "revisar",
+      "motivo": "Prazo ausente ou conflitante na versão aplicável"
+    }
+  },
+  {
+    "grupo": "C",
+    "nome": "franciscodumont",
+    "classes": [
+      "revisao_desnecessaria",
+      "revisao_desnecessaria",
+      "prazo_correto"
+    ],
+    "original": {
+      "estado": "revisar",
+      "motivo": "Prazo ausente ou conflitante na versão aplicável"
+    },
+    "primeira": {
+      "estado": "revisar",
+      "motivo": "Prazo ausente ou conflitante na versão aplicável"
+    },
+    "final": {
+      "estado": "encontrado",
+      "pregao": "2/2025",
+      "processo": "20/2025",
+      "data": "2025-03-11",
+      "hora": "08:29",
+      "arquivo": "franciscodumont.pdf",
+      "pagina": 1,
+      "trecho": "DATA E HORA FINAL DAS PROPOSTAS: 08H:29M DO DIA 11/03/2025 (HORÁRIO DE BRASÍLIA).",
+      "referencia_horaria": {
+        "pagina": 1,
+        "trecho": "DATA E HORA FINAL DAS PROPOSTAS: 08H:29M DO DIA 11/03/2025 (HORÁRIO DE BRASÍLIA)."
+      }
+    }
+  },
+  {
+    "grupo": "C",
+    "nome": "terradeareia",
+    "classes": [
+      "revisao_correta",
+      "revisao_correta",
+      "revisao_correta"
+    ],
+    "original": {
+      "estado": "revisar",
+      "motivo": "Prazo ausente ou conflitante na versão aplicável"
+    },
+    "primeira": {
+      "estado": "revisar",
+      "motivo": "terradeareia.pdf: A primeira página identifica mais de um pregão"
+    },
+    "final": {
+      "estado": "revisar",
+      "motivo": "terradeareia.pdf: A primeira página identifica mais de um pregão"
+    }
+  },
+  {
+    "grupo": "D",
+    "nome": "americana",
+    "classes": [
+      "revisao_desnecessaria",
+      "revisao_desnecessaria",
+      "prazo_correto"
+    ],
+    "original": {
+      "estado": "revisar",
+      "motivo": "Prazo ausente ou conflitante na versão aplicável"
+    },
+    "primeira": {
+      "estado": "revisar",
+      "motivo": "Prazo ausente ou conflitante na versão aplicável"
+    },
+    "final": {
+      "estado": "encontrado",
+      "pregao": "97/2025",
+      "processo": "3817/2025",
+      "data": "2025-08-18",
+      "hora": "07:30",
+      "arquivo": "americana.pdf",
+      "pagina": 1,
+      "trecho": "Apresentação de Proposta Até 18/08/2025 às 07:30h (horário de Brasília)",
+      "referencia_horaria": {
+        "pagina": 1,
+        "trecho": "Apresentação de Proposta Até 18/08/2025 às 07:30h (horário de Brasília)"
+      }
+    }
+  },
+  {
+    "grupo": "D",
+    "nome": "cajati",
+    "classes": [
+      "revisao_desnecessaria",
+      "revisao_desnecessaria",
+      "prazo_correto"
+    ],
+    "original": {
+      "estado": "revisar",
+      "motivo": "cajati.pdf: Texto ou identificação do pregão indisponível"
+    },
+    "primeira": {
+      "estado": "revisar",
+      "motivo": "cajati.pdf: Texto ou identificação do pregão indisponível"
+    },
+    "final": {
+      "estado": "encontrado",
+      "pregao": "15/2025",
+      "processo": null,
+      "data": "2025-03-18",
+      "hora": "08:59",
+      "arquivo": "cajati.pdf",
+      "pagina": 1,
+      "trecho": "Recebimento das propostas a partir das 08 horas de 26/ 02/ 2025 até as 08h59min do dia 18/ 03/ 2025.",
+      "referencia_horaria": {
+        "pagina": 1,
+        "trecho": "REFERÊNCIA DE TEMPO: horário de Brasília (DF)."
+      }
+    }
+  },
+  {
+    "grupo": "D",
+    "nome": "morro",
+    "classes": [
+      "revisao_correta",
+      "revisao_correta",
+      "revisao_correta"
+    ],
+    "original": {
+      "estado": "revisar",
+      "motivo": "morro.pdf: Texto ou identificação do pregão indisponível"
+    },
+    "primeira": {
+      "estado": "revisar",
+      "motivo": "morro.pdf: Texto ou identificação do pregão indisponível"
+    },
+    "final": {
+      "estado": "revisar",
+      "motivo": "morro.pdf: Texto ou identificação do pregão indisponível"
+    }
+  },
+  {
+    "grupo": "E",
+    "nome": "bauru",
+    "classes": [
+      "prazo_correto",
+      "prazo_correto",
+      "prazo_correto"
+    ],
+    "original": {
+      "estado": "encontrado",
+      "pregao": "1/2025",
+      "processo": "88964/2024",
+      "data": "2025-01-23",
+      "hora": "09:00",
+      "arquivo": "bauru.pdf",
+      "pagina": 2,
+      "trecho": "Recebimento das Propostas: até às 09h do dia 23 de JANEIRO de 2025",
+      "referencia_horaria": {
+        "pagina": 2,
+        "trecho": "REFERÊNCIA DE TEMPO: Para todas as referências de tempo será observado o horário de Brasília/DF."
+      }
+    },
+    "primeira": {
+      "estado": "encontrado",
+      "pregao": "1/2025",
+      "processo": "88964/2024",
+      "data": "2025-01-23",
+      "hora": "09:00",
+      "arquivo": "bauru.pdf",
+      "pagina": 2,
+      "trecho": "Recebimento das Propostas: até às 09h do dia 23 de JANEIRO de 2025",
+      "referencia_horaria": {
+        "pagina": 2,
+        "trecho": "REFERÊNCIA DE TEMPO: Para todas as referências de tempo será observado o horário de Brasília/DF."
+      }
+    },
+    "final": {
+      "estado": "encontrado",
+      "pregao": "1/2025",
+      "processo": "88964/2024",
+      "data": "2025-01-23",
+      "hora": "09:00",
+      "arquivo": "bauru.pdf",
+      "pagina": 2,
+      "trecho": "Recebimento das Propostas: até às 09h do dia 23 de JANEIRO de 2025",
+      "referencia_horaria": {
+        "pagina": 2,
+        "trecho": "REFERÊNCIA DE TEMPO: Para todas as referências de tempo será observado o horário de Brasília/DF."
+      }
+    }
+  },
+  {
+    "grupo": "E",
+    "nome": "campina",
+    "classes": [
+      "revisao_desnecessaria",
+      "revisao_desnecessaria",
+      "prazo_correto"
+    ],
+    "original": {
+      "estado": "revisar",
+      "motivo": "Prazo ausente ou conflitante na versão aplicável"
+    },
+    "primeira": {
+      "estado": "revisar",
+      "motivo": "Prazo ausente ou conflitante na versão aplicável"
+    },
+    "final": {
+      "estado": "encontrado",
+      "pregao": "12/2025",
+      "processo": "97/2025",
+      "data": "2025-10-09",
+      "hora": "10:00",
+      "arquivo": "campina.pdf",
+      "pagina": 1,
+      "trecho": "RECEBIMENTO DAS PROPOSTAS: 26 de setembro de 2025 a partir das 10h até dia 09 de outubro de 2025 às 10h",
+      "referencia_horaria": {
+        "pagina": 1,
+        "trecho": "REFERÊNCIA DE TEMPO: Para todas as referências de tempo será observado o horário de Brasília"
+      }
+    }
+  },
+  {
+    "grupo": "F",
+    "nome": "bauru-10279",
+    "classes": [
+      "prazo_correto",
+      "prazo_correto",
+      "prazo_correto"
+    ],
+    "original": {
+      "estado": "encontrado",
+      "pregao": "542/2025",
+      "processo": "165023/2025",
+      "data": "2025-12-10",
+      "hora": "09:00",
+      "arquivo": "bauru-10279.pdf",
+      "pagina": 2,
+      "trecho": "Recebimento das Propostas: até às 09h do dia 10 de dezembro de 2025",
+      "referencia_horaria": {
+        "pagina": 2,
+        "trecho": "REFERÊNCIA DE TEMPO: Para todas as referências de tempo será observado o horário de Brasília/DF."
+      }
+    },
+    "primeira": {
+      "estado": "encontrado",
+      "pregao": "542/2025",
+      "processo": "165023/2025",
+      "data": "2025-12-10",
+      "hora": "09:00",
+      "arquivo": "bauru-10279.pdf",
+      "pagina": 2,
+      "trecho": "Recebimento das Propostas: até às 09h do dia 10 de dezembro de 2025",
+      "referencia_horaria": {
+        "pagina": 2,
+        "trecho": "REFERÊNCIA DE TEMPO: Para todas as referências de tempo será observado o horário de Brasília/DF."
+      }
+    },
+    "final": {
+      "estado": "encontrado",
+      "pregao": "542/2025",
+      "processo": "165023/2025",
+      "data": "2025-12-10",
+      "hora": "09:00",
+      "arquivo": "bauru-10279.pdf",
+      "pagina": 2,
+      "trecho": "Recebimento das Propostas: até às 09h do dia 10 de dezembro de 2025",
+      "referencia_horaria": {
+        "pagina": 2,
+        "trecho": "REFERÊNCIA DE TEMPO: Para todas as referências de tempo será observado o horário de Brasília/DF."
+      }
+    }
+  },
+  {
+    "grupo": "F",
+    "nome": "bauru-10317",
+    "classes": [
+      "prazo_correto",
+      "prazo_correto",
+      "prazo_correto"
+    ],
+    "original": {
+      "estado": "encontrado",
+      "pregao": "578/2025",
+      "processo": "34397/2025",
+      "data": "2025-12-17",
+      "hora": "09:30",
+      "arquivo": "bauru-10317.pdf",
+      "pagina": 2,
+      "trecho": "Recebimento das Propostas: até as 09h30 do dia 17 de dezembro de 2025",
+      "referencia_horaria": {
+        "pagina": 2,
+        "trecho": "REFERÊNCIA DE TEMPO: Para todas as referências de tempo será observado o horário de Brasília/DF."
+      }
+    },
+    "primeira": {
+      "estado": "encontrado",
+      "pregao": "578/2025",
+      "processo": "34397/2025",
+      "data": "2025-12-17",
+      "hora": "09:30",
+      "arquivo": "bauru-10317.pdf",
+      "pagina": 2,
+      "trecho": "Recebimento das Propostas: até as 09h30 do dia 17 de dezembro de 2025",
+      "referencia_horaria": {
+        "pagina": 2,
+        "trecho": "REFERÊNCIA DE TEMPO: Para todas as referências de tempo será observado o horário de Brasília/DF."
+      }
+    },
+    "final": {
+      "estado": "encontrado",
+      "pregao": "578/2025",
+      "processo": "34397/2025",
+      "data": "2025-12-17",
+      "hora": "09:30",
+      "arquivo": "bauru-10317.pdf",
+      "pagina": 2,
+      "trecho": "Recebimento das Propostas: até as 09h30 do dia 17 de dezembro de 2025",
+      "referencia_horaria": {
+        "pagina": 2,
+        "trecho": "REFERÊNCIA DE TEMPO: Para todas as referências de tempo será observado o horário de Brasília/DF."
+      }
+    }
+  }
+]

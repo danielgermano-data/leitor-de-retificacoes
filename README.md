@@ -46,3 +46,14 @@ O GitHub Actions roda os testes locais em Python 3.11 e 3.13 a cada alteração.
 A extração usa regras textuais e preserva a página de origem. Ela reconhece campos de fim, término ou limite de recebimento, datas numéricas e por extenso e blocos de substituição da redação. Para combinar dois arquivos, compara os números do pregão, os identificadores disponíveis e o vínculo entre os documentos. O vínculo pode ser estabelecido por CNPJ comum ou por município comum e confirmação do prazo original citado na errata.
 
 Uma data de sessão sozinha, dois prazos incompatíveis, uma solicitação de alteração, um aviso de suspensão ou várias retificações sem sequência comprovada exigem revisão. A versão trabalha com documentos textuais. OCR, reconstrução de cadeias de suspensão e reabertura, fusos além dos formatos documentados e consulta contínua a novas publicações ficam fora da cobertura avaliada. Os seis pregões compõem uma amostra de engenharia escolhida por formato, sem estimativa de acurácia nacional.
+
+## Avaliação em órgãos de fora da amostra inicial
+
+O teste externo acompanha o primeiro resultado em cada grupo, as correções e a repetição na versão final. Os arquivos e os gabaritos são públicos. [Relatório por documento e protocolo de seleção](avaliacoes/orgaos-ineditos/README.md)
+
+~~~sh
+python validar_ineditos.py
+python validar_ineditos.py --somente-cache --grupo F
+~~~
+
+Além dos campos de encerramento, o leitor reconhece uma data de sessão como prazo quando encontra uma cláusula explícita que liga o envio à abertura. A resposta inclui `vinculo_com_sessao` com a página da cláusula. Para PDFs que posicionam caracteres separadamente, o leitor tenta reconstruir o texto das duas primeiras páginas a partir do layout. A leitura continua dependendo de uma camada de texto recuperável.
