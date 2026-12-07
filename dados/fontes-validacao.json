@@ -1,0 +1,46 @@
+{
+  "congonhas-41": {
+    "url": "https://servidor.congonhas.mg.gov.br/intranet02-uploads/licitacoes/68cebc64d52a50bf142da8a8e9aad327.pdf",
+    "sha256": "cece287eefe46a630202ccdba5bab893e1a0fa309bf1cf6d5483da712a9f94b3"
+  },
+  "edital-original": {
+    "url": "https://transparencia.poxoreu.mt.gov.br/fotos_downloads/2025/08/EDITAL-PE-N%C2%B031-2025-CONTRATACAO-DE-EMPRESA-PARA-ELABORACAO-DE-PROJETO.pdf",
+    "sha256": "dde75b944be4473723224fb34e8aa13521a1ec01cf5c37b718733b03d9916349"
+  },
+  "edital-retificado": {
+    "url": "https://transparencia.poxoreu.mt.gov.br/fotos_downloads/2025/08/EDITAL-RETIFICADO-PE-N%C2%B031-2025-CONTRATACAO-DE-EMPRESA-PARA-ELABORACAO-DE-PROJETO.pdf",
+    "sha256": "a24353973b71ca4915b21c2ddf9530a481ace30f4fe2dd2ce1a22502f16c84b7"
+  },
+  "congonhas": {
+    "url": "https://servidor.congonhas.mg.gov.br/intranet02-uploads/licitacoes/56bb0bb67e8f28ce6fac7b48b2b27bd9.pdf",
+    "sha256": "6fe7778da334daa5e27c83b12d80a093cca694b9383d64a0154b0f9950bcbd20"
+  },
+  "corumbatai": {
+    "url": "https://transparencia.corumbatai.sp.gov.br/rep_lic/proc93-2025.pdf",
+    "sha256": "8b8db97279df5383fca73549607b3fad25933facfc2333f2b0a0ca87177e3e97"
+  },
+  "leme-edital": {
+    "url": "https://www.leme.sp.gov.br/assets/files/licitacoesarquivos/20e05edafbad6c7aa69f36368b86e037.pdf",
+    "sha256": "5aff0c87c2de8ff7d4b6aed09db4491fc06f08ad538226a41ae7c77785133d33"
+  },
+  "leme": {
+    "url": "https://www.leme.sp.gov.br/assets/files/licitacoesarquivos/7572462b1e76b726246d17b5745b5caf.pdf",
+    "sha256": "732896786f434d83e0aaab10922bc0507761929c51782eebdb5d7e276f7638b3"
+  },
+  "unai": {
+    "url": "https://www.prefeituraunai.mg.gov.br/var/www/html/prefeituraunai.mg.gov.br/web/pmu2/index.php/transparencia-da-gestao-fiscal.html?catid=220&id=2738&m=0&task=download.send",
+    "sha256": "0b1f2f00fe73cc3a8b9bdf2e459afadcc3d66a02842d9ed719fc785641cea1c1"
+  },
+  "leme-outro": {
+    "url": "https://www.leme.sp.gov.br/assets/files/licitacoesarquivos/6bcda4cedb35aff7f9791c89407abf02.pdf",
+    "sha256": "1c98e32c3d49ee12cf82ac56d4b4025834d101ae4b1c88862fab75727a745b84"
+  },
+  "aviso-suspensao": {
+    "url": "https://transparencia.poxoreu.mt.gov.br/fotos_downloads/2025/08/AVISO-DE-SUSPENSAO-DE-LICITACAO-PE-31.pdf",
+    "sha256": "d15518cd128afc3983838f156207c7ba9333aabb203db235b8833cac74dc597f"
+  },
+  "aviso-reabertura": {
+    "url": "https://transparencia.poxoreu.mt.gov.br/fotos_downloads/2025/08/AVISO-DE-REABERTURA-DE-LICITACAO-SUSPENSA-N31.pdf",
+    "sha256": "48e119309f9f71426aa20b5905a0c29931a4759974e6fe7aae8cfa15702c5b7f"
+  }
+}

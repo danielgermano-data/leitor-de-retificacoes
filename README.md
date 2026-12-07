@@ -1,22 +1,48 @@
-# Leitor de retificações
+# Leitor de editais e retificações
 
-Qual era o último horário para enviar uma proposta ao Pregão Eletrônico 31/2025 de Poxoréu? Esta ferramenta lê PDFs textuais e devolve a data, a hora e a linha que fundamenta a resposta. O caso inclui as duas versões oficiais do processo 65/2025. [Portal de Poxoréu](https://transparencia.poxoreu.mt.gov.br/Licitacao-e-contratos/Pregao-eletronico/n27321/)
+Até quando uma empresa podia entregar sua proposta? O leitor consulta PDFs textuais de pregão eletrônico e devolve a data, a hora e o trecho que identifica o encerramento. Em Leme (SP), por exemplo, a errata cita o prazo antigo, o novo, a abertura das propostas e o começo dos lances na mesma página. A resposta considera o campo de encerramento na redação aplicável.
 
-## Executar com Python 3.11+
+## Executar
+
+Requer Python 3.11 ou superior. Os dois arquivos de Poxoréu acompanham o repositório.
 
 ~~~sh
 python -m pip install -r requirements.txt
 python leitor.py dados/edital-original.pdf
 python leitor.py
-python -m unittest -v
+python leitor.py --exigir-prazo caminho/edital.pdf caminho/errata.pdf
 ~~~
 
-A primeira consulta simula o acesso ao edital original. A segunda inclui o retificado. Compare os campos data, hora e arquivo. O número da página conta a partir de 1 no leitor de PDF. O objeto referencia_horaria contém a evidência do fuso quando identificada.
+A saída JSON traz `pregao`, `processo` quando identificado, `data` em formato ISO, `hora`, `arquivo`, `pagina` (contada a partir de 1) e `trecho`. O campo `referencia_horaria` cita a passagem que sustenta o horário de Brasília quando reconhecida. A consulta pode devolver `estado: revisar` e um motivo. Com `--exigir-prazo`, esse resultado produz código de saída 2.
 
-## Como funciona
+## Casos verificados
 
-O extrator identifica o processo, procura a linha de encerramento e reconhece o bloco de substituição da redação. A versão retificada tem precedência independentemente da ordem dos argumentos. Prazos conflitantes na mesma prioridade exigem revisão. A abordagem por regras foi validada no par de documentos incluído. Digitalizações, suspensões, reaberturas e cadeias de múltiplas retificações exigem tratamento próprio antes de usar a ferramenta em outros certames.
+| Pregão | Prazo nos documentos consultados | Particularidade |
+| --- | --- | --- |
+| Poxoréu (MT), 31/2025 | 12/09/2025 → 30/09/2025 às 08h59 | Edital completo e versão retificada. A suspensão isolada do calendário exige revisão. |
+| Congonhas (MG), 90027/2025 | 03/09/2025 às 08h00 | A capa traz a sessão às 09h. O encerramento das propostas está na página 2. |
+| Corumbataí (SP), 25/2025 | 11/09/2025 às 08h59 | O edital usa “data limite de acolhimento” e quebra a indicação de fuso entre linhas. |
+| Leme (SP), 061/2025 | 11/07/2025 → 22/07/2025 às 08h00 | O edital e a errata funcionam nas duas ordens de entrada. A abertura das propostas ocorre às 08h01. |
+| Unaí (MG), 043/2025 | 24/07/2025 às 09h00 na errata | O início da disputa aparece às 09h10 na linha seguinte. |
+| Congonhas (MG), 90041/2025 | 19/11/2025 às 08h00 | Segundo pregão do mesmo órgão, selecionado depois da implementação das regras de extração. |
 
-## Resultado reproduzido
+A tabela descreve os documentos fornecidos. Cada arquivo tem endereço oficial e SHA-256 no [manifesto de validação](dados/fontes-validacao.json).
 
-Com o edital original, a consulta devolve 12/09/2025 às 08h59. Com a retificação, o prazo passa a 30/09/2025 às 08h59. A evidência do prazo está na primeira página de cada versão.
+## Reproduzir a avaliação
+
+~~~sh
+python -m unittest -v
+python validar_corpus.py
+python validar_corpus.py --somente-cache
+python leitor.py .cache-editais/leme-edital.pdf .cache-editais/leme.pdf
+~~~
+
+Os testes locais cobrem as regras, PDFs inválidos, proteção por senha e os dois documentos incluídos. A avaliação documental exerce 14 cenários em 11 PDFs de seis pregões. Dez cenários verificam data, hora, pregão, arquivo, página e campo citado. Quatro exigem revisão. O teste de ordem usa duas combinações dos mesmos arquivos. A primeira execução baixa os PDFs externos dos portais oficiais em `.cache-editais`. Em execuções seguintes, os hashes são verificados antes da leitura. Uma substituição do PDF pelo órgão exige conferir a nova versão antes de atualizar o manifesto. A opção `--cache` aceita uma pasta alternativa.
+
+O GitHub Actions roda os testes locais em Python 3.11 e 3.13 a cada alteração. A execução manual também consulta os portais municipais e verifica o corpus.
+
+## Decisões e limites
+
+A extração usa regras textuais e preserva a página de origem. Ela reconhece campos de fim, término ou limite de recebimento, datas numéricas e por extenso e blocos de substituição da redação. Para combinar dois arquivos, compara os números do pregão, os identificadores disponíveis e o vínculo entre os documentos. O vínculo pode ser estabelecido por CNPJ comum ou por município comum e confirmação do prazo original citado na errata.
+
+Uma data de sessão sozinha, dois prazos incompatíveis, uma solicitação de alteração, um aviso de suspensão ou várias retificações sem sequência comprovada exigem revisão. A versão trabalha com documentos textuais. OCR, reconstrução de cadeias de suspensão e reabertura, fusos além dos formatos documentados e consulta contínua a novas publicações ficam fora da cobertura avaliada. Os seis pregões compõem uma amostra de engenharia escolhida por formato, sem estimativa de acurácia nacional.
