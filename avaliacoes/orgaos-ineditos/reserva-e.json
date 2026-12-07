@@ -1,0 +1,10 @@
+{
+  "campina": {
+    "url": "https://www.campinadomontealegre.sp.gov.br/public/admin/globalarq/licitacao/arquivo/c3a3f50bad7da0134c770d5a32ccc0c6.pdf",
+    "sha256": "7f30839555ca5cc77bf3ebcbd1beb5bd2382868dd48391e1caf240845b952d09"
+  },
+  "bauru": {
+    "url": "https://www2.bauru.sp.gov.br/arquivos/sist_licitacoes/2025/9564/9564_Edital_1.pdf",
+    "sha256": "cfabd9e052b2dd3b4569722a7beb45f2fbcf3df649cb573b02264000b9c2bcee"
+  }
+}
