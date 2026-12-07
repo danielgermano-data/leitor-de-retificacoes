@@ -57,10 +57,17 @@ VINCULO = re.compile(
 def prazo_na_sessao(paginas, doc):
     """Exige tanto o calendário de abertura quanto a cláusula de encerramento."""
     horarios = []
+    limites_explicitos = set()
     regra = None
     for n, pagina in enumerate(paginas, 1):
         linhas = [l.strip() for l in pagina.splitlines() if l.strip()]
         for i, linha in enumerate(linhas):
+            if "proposta" in simples(linha):
+                segmento = simples(" ".join(linhas[i:i+3]))
+                for limite in re.finditer(r"\bpropostas?\b.{0,100}?\bate\s+(?:as\s+)?(?=\d)", segmento):
+                    hora = HORA.match(segmento, limite.end())
+                    if hora:
+                        limites_explicitos.add((int(hora[1]), int(hora[2] or hora[3] or 0)))
             if regra is None and re.search(r"\b(cadastrar|encaminhar|enviar|apresentar)\b", simples(linha)):
                 clausula = " ".join(linhas[i:i + 3])
                 if VINCULO.search(simples(clausula)):
@@ -85,6 +92,9 @@ def prazo_na_sessao(paginas, doc):
                 horarios.append((instante, n, trecho))
     if regra and len({h[0] for h in horarios}) == 1:
         (dia, hora), n, trecho = horarios[0]
+        if limites_explicitos and limites_explicitos != {tuple(map(int, hora.split(":")))}:
+            doc.erro = "A cláusula de envio diverge do horário da sessão"
+            return
         doc.prazos.append({"data": dia, "hora": hora, "arquivo": doc.arquivo,
                            "pagina": n, "trecho": trecho, "vinculo_com_sessao": regra})
         if FUSO.search(simples(trecho)):
@@ -142,6 +152,8 @@ def interpretar(paginas, arquivo):
                 continue
             trecho = linha
             valor = conteudo[alvo.end():]
+            # Um único rótulo pode atribuir o mesmo instante aos dois eventos.
+            valor = re.sub(r"^\s+e (?:inicio|abertura) da sessao(?: publica)?\s*:", "", valor)
             for extra in linhas[indice + 1:indice + 4]:
                 parte = simples(extra)
                 if not CONTINUACAO.match(parte) or OUTRO_EVENTO.search(parte) or ALVO.match(parte):
