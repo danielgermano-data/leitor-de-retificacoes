@@ -1,0 +1,68 @@
+{
+  "A": {
+    "mairipora": {
+      "url": "https://www.mairipora.sp.gov.br/wp-content/uploads/2025/10/PREGAO-ELETRONICO-055-2025-RP-MATERIAIS-DE-LIMPEZA.pdf",
+      "sha256": null
+    },
+    "bomsucesso": {
+      "url": "https://bomsucessodosul.pr.gov.br/wp-content/uploads/2025/06/Edital-PE-33.2025-material-de-expediente.pdf",
+      "sha256": "857604565a5a45f39392e5a14818d86d8f908a64ae74f2d4c1fcf1e25d6971c6"
+    },
+    "coromandel": {
+      "url": "https://coromandel.mg.gov.br/novo/wp-content/uploads/2025/09/EDITAL-PREGAO-ELETRONICO-048-2025-SRP-GENERO-ALIMENTICIO-NAO-PERECIVEL-REVISADO.pdf",
+      "sha256": "4deea54a2e3eec838e1097667507a9923c9c65aa5efa1a9e0be4f18c756acbfb"
+    },
+    "aguiabranca": {
+      "url": "https://aguiabranca.es.gov.br/uploads/licitacao/16005-edital-1757418166.pdf?v=789",
+      "sha256": "a91bbe4e05d7b9242c45413e6be823d876c556df9841214e57afb45e33c55676"
+    },
+    "sorriso": {
+      "url": "https://site.sorriso.mt.gov.br/storage/app/uploads/public/693/2ee/912/6932ee912b74b914676427.pdf",
+      "sha256": "ae6b97fddc462da9bfef7ee0aed071a3f1ca857f44b75cb3d6f62c23aeb0d99a"
+    }
+  },
+  "B": {
+    "tiete": {
+      "url": "https://www.tiete.sp.gov.br/scripts/download.php?arquivo=..%2Farquivos%2F54%2F6_edital_pdf_202506131749835136.pdf",
+      "sha256": null
+    },
+    "porecatu": {
+      "url": "https://porecatu.pr.gov.br/storage/2025/07/EDITAL-MAT-EXP-2025.pdf",
+      "sha256": "810f68a64ef6682142534d027d09c2791fcfb55bd70501046b1b20bbd0bc433b"
+    },
+    "ibia": {
+      "url": "https://www.ibia.mg.gov.br/wp-content/uploads/2025/04/Edital-Pregao-Eletronico-007-2025-Generos-Alimenticios.pdf",
+      "sha256": "2053fe1453b9f838246fadfe705007a93dfb63675200cd9cff395c4d94387668"
+    },
+    "pinheiros": {
+      "url": "https://www.pinheiros.es.gov.br/uploads/documento/20250930083900-edital.pdf",
+      "sha256": "bd90d67866735babb66937fe4ffe9418969ccd6fb94539c2eadc02afe369e023"
+    },
+    "itapeva": {
+      "url": "https://www.itapeva.sp.gov.br/public/admin/globalarq/licitacao/arquivo/ef5443b8326ae75c79c8435c95d0cf58.pdf",
+      "sha256": "fb9985659146a6b5d4e6af7c3d99c5c8d0084fd896df1884068522407369e4b1"
+    },
+    "matozinhos": {
+      "url": "https://www.matozinhos.mg.gov.br/uploads/licitacao/Pregao-02---Lanches-e-bebidas.pdf",
+      "sha256": null
+    }
+  },
+  "C": {
+    "pedrasaltas": {
+      "url": "https://www.pedrasaltas.rs.gov.br/admin/assets/upload/licitacoes/1453/processo-233-pe-02-aquisicao-de-material-de-expediente-941.pdf",
+      "sha256": null
+    },
+    "terradeareia": {
+      "url": "https://www.terradeareia.rs.gov.br/uploads/edital/6364/O6poxCsYc2o9LsY4giDS3MukNOvPnc0D.pdf",
+      "sha256": "d619f8502f41544b2959820db28febf7f3cee5b4de6b8f3141e252990b852660"
+    },
+    "gramadotur": {
+      "url": "https://gramadotur.rs.gov.br/wp-content/uploads/2025/09/PUB-JORNAL-CIDADES-2.pdf",
+      "sha256": null
+    },
+    "franciscodumont": {
+      "url": "https://www.franciscodumont.mg.gov.br/processos-licitatorios/download/file?fid=14.564",
+      "sha256": "b14b2f7749ff48174704f3c008d7bae80805975f76cd727fe925fc624cdc78ee"
+    }
+  }
+}
