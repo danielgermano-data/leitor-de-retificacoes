@@ -64,6 +64,8 @@ def consultar(arquivos):
                 # Alguns PDFs posicionam cada sílaba ou algarismo separadamente.
                 if not PREGAO.search(simples(" ".join(paginas[:2]))):
                     for indice in range(min(2, len(paginas))):
+                        if leitor.pages[indice].get_contents() is None:
+                            continue
                         layout = leitor.pages[indice].extract_text(extraction_mode="layout")
                         if layout and layout.strip():
                             paginas[indice] = layout
