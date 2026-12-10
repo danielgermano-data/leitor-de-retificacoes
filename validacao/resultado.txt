@@ -1,0 +1,15 @@
+OK edital-original => 2025-09-12 08:59
+OK edital-original + edital-retificado => 2025-09-30 08:59
+OK congonhas => 2025-09-03 08:00
+OK congonhas-41 => 2025-11-19 08:00
+OK corumbatai => 2025-09-11 08:59
+OK leme-edital => 2025-07-11 08:00
+OK leme => 2025-07-22 08:00
+OK leme-edital + leme => 2025-07-22 08:00
+OK leme + leme-edital => 2025-07-22 08:00
+OK unai => 2025-07-24 09:00
+OK leme-edital + leme-outro => revisar
+OK edital-original + aviso-suspensao => revisar
+OK aviso-reabertura => revisar
+OK congonhas + corumbatai => revisar
+14/14 cenários aprovados

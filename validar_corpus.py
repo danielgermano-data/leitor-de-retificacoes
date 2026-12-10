@@ -64,7 +64,8 @@ def validar(cache, offline):
                   (r["pregao"], r["data"], r["hora"], r["arquivo"], r["pagina"]) ==
                   (pregao, data, hora, arquivo + ".pdf", pagina) and
                   simples(campo) in simples(r["trecho"]))
-        print("OK" if ok else "FALHOU", " + ".join(nomes), "=>", r.get("data", r["estado"]), r.get("hora", ""))
+        prazo = " ".join(filter(None, (r.get("data", r["estado"]), r.get("hora"))))
+        print("OK" if ok else "FALHOU", " + ".join(nomes), "=>", prazo)
         acertos += int(ok)
     print(f"{acertos}/{len(CASOS)} cenários aprovados")
     return acertos == len(CASOS)

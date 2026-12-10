@@ -2,6 +2,19 @@
 
 Até quando uma empresa podia entregar sua proposta? O leitor consulta PDFs textuais de pregão eletrônico e devolve a data, a hora e o trecho que identifica o encerramento. Em Leme (SP), por exemplo, a errata cita o prazo antigo, o novo, a abertura das propostas e o começo dos lances na mesma página. A resposta considera o campo de encerramento na redação aplicável.
 
+## Teste com dados públicos
+
+O leitor reproduziu os **14 resultados esperados** do protocolo de editais municipais, incluindo consultas com prazo e casos encaminhados à revisão. Em Poxoréu, localizou o encerramento em **12/09/2025 às 08h59** no edital original e em **30/09/2025 às 08h59** na versão retificada. [Manifesto dos documentos municipais](dados/fontes-validacao.json)
+
+O verificador confere o SHA-256 de cada PDF e compara os campos esperados, incluindo o arquivo e a página nos casos com prazo. Alguns cenários reutilizam os mesmos documentos em combinações diferentes. Os 14 resultados medem essa bateria específica. [Resultado da execução](validacao/resultado.txt) · [Verificação no GitHub Actions](https://github.com/danielgermano-data/leitor-de-retificacoes/actions/workflows/dados-publicos.yml)
+
+<details>
+<summary>Reproduzir com Python 3.12</summary>
+
+Instale as dependências com `python -m pip install pypdf==6.14.2`. Na raiz do repositório, execute `python validar_corpus.py`.
+
+</details>
+
 ## Executar
 
 Requer Python 3.11 ou superior. Os dois arquivos de Poxoréu acompanham o repositório.
